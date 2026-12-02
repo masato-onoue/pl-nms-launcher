@@ -34,7 +34,14 @@ small{color:#667683}
   <a class="btn" id="go" href="https://script.google.com/macros/s/AKfycbw4qwKFXeLsMykHYAPiEHYHYkotnMRsUlXGiGi5IW_ooQ0TRlhSNUrACBGS_I0U15d1yA/exec?start=scan">名刺アプリを開く</a>
 </div>
 <script>
+// 会社のアカウントで開くため、/a/macros/<ドメイン>/ の形の URL にする（複数アカウントでも取り違えない）
+// ?d=ドメイン で切り替え（例 ?d=newforce.info）。無ければ下の既定のドメイン。
+var DEFAULT_DOMAIN = 'platform551.jp';
+var dm = (location.search.match(/[?&]d=([^&#]+)/) || [])[1];
+var dom = dm ? decodeURIComponent(dm).toLowerCase() : DEFAULT_DOMAIN;
 var APP = document.getElementById('go').href;
+if (dom && !/^(gmail|googlemail)\.com$/.test(dom)) APP = APP.replace('/macros/s/', '/a/macros/' + dom + '/s/');
+document.getElementById('go').href = APP;
 var ua = navigator.userAgent || '';
 var q = location.search;
 var isLine = /Line\//.test(ua);
